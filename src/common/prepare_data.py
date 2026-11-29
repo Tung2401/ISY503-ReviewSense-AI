@@ -142,7 +142,11 @@ def run(archive, output):
                  splits={name: {"count": len(items), "file": SPLIT_FILES[name], "distribution": distribution(items),
                                 "sha256": digest(output / SPLIT_FILES[name])} for name, items in splits.items()},
                  manifest_sha256=digest(output / "split_manifest.csv"))
-    (output / "data_audit.json").write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Match the frozen JSON fingerprint on every OS, including Windows.
+    (output / "data_audit.json").write_text(
+        json.dumps(audit, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8", newline="\n"
+    )
     print(f"Raw: {len(raw)} | Clean: {len(cleaned)} | Dropped: {sum(dropped.values())}")
     print(" | ".join(f"{name}: {len(items)}" for name, items in splits.items()))
     print(f"Manifest SHA-256: {audit['manifest_sha256']}")
