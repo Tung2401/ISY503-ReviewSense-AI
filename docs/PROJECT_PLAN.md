@@ -28,4 +28,4 @@ All members write their own model code, review one another's pull requests, test
 7. Prepare evidence-backed presentation, APA references, ethics discussion and individual reports.
 
 ## Git workflow
-Clone main; create a feature branch for each workstream; commit genuine work with descriptive messages; open a pull request and ask a teammate to review. Do not commit raw reviews, personal information, credentials or large model weights. Provide a permitted artifact retrieval mechanism and instructions for the assessor.
+Clone main; create a feature branch for each workstream; commit genuine work with descriptive messages; open a pull request and ask a teammate to review. Do not commit generated review CSVs, personal information, credentials or large model weights. Only the exact original archive may be tracked if redistribution is authorized and access is restricted; otherwise keep verified local copies. Provide a permitted artifact retrieval mechanism and instructions for the assessor.
