@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+# Data and generated artifacts (never commit raw reviews)
+data/raw/*
+data/processed/*
+data/external/*
+artifacts/*
+!data/**/README.md
+!artifacts/README.md
+*.tar.gz
+*.gz
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+# Local caches and editor settings
+.cache/
+.vscode/
+.DS_Store

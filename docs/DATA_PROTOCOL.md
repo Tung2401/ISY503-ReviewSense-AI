@@ -1,0 +1,24 @@
+# Proposed shared data protocol
+
+Source: https://www.cs.jhu.edu/~mdredze/datasets/sentiment/index2.html
+
+Use the official domain_sentiment_data.tar.gz archive. Use positive.review and negative.review for books, DVDs, electronics and kitchen product categories. Exclude unlabeled.review and the separate book.unlabeled.gz from supervised training and evaluation. Confirm actual archive paths and counts before processing. Keep the raw archive local under data/raw/.
+
+## Shared schema
+- review_id: stable generated identifier, independent of potentially non-unique source IDs
+- review_text: English review body
+- category: product domain
+- label: integer (0 negative, 1 positive)
+- rating: optional audit metadata, never a prediction feature
+
+## Preparation
+Parse pseudo-XML carefully, decode entities, normalize whitespace, retain negation and meaningful punctuation. Audit missing text, short/invalid reviews and duplicate or contradictory labels; document removal rules and counts. Remove or group duplicates before splitting. Avoid reviewer identifiers and other unnecessary metadata.
+
+## Splits
+Proposed 80/10/10 with seed 42, stratified by category and label when feasible. Save train.csv, validation.csv, test.csv and split_manifest.csv; include dataset hash and split IDs. Freeze the exact split for all three models. Fit vocabulary or any learned preprocessing only on training data. Each architecture may have its own tokenizer and padding rules. Preserve preprocessing artifacts for inference. Do not use rating/category as model inputs.
+
+## Ethics and evidence
+Inspect rating-derived labels, review errors, domain differences and language limitations. Report per-category and per-class performance and limitations, not just overall accuracy. Reserve external challenge examples for independent evaluation. Do not claim 100% generalization.
+
+## Dataset citation
+Blitzer, J., Dredze, M., & Pereira, F. (2007). Biographies, Bollywood, boom-boxes and blenders: Domain adaptation for sentiment classification. In Proceedings of the 45th Annual Meeting of the Association of Computational Linguistics (pp. 440–447). https://aclanthology.org/P07-1056/
