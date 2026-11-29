@@ -1,0 +1,103 @@
+{
+  "archive_sha256": "e65d4dae3f223316a5db426b2c3f7f3667e9b165f03c024cb4875e11af4cd941",
+  "cleaned_count": 7851,
+  "cleaned_distribution": {
+    "books:0": 963,
+    "books:1": 992,
+    "dvd:0": 959,
+    "dvd:1": 995,
+    "electronics:0": 978,
+    "electronics:1": 987,
+    "kitchen_&_housewares:0": 981,
+    "kitchen_&_housewares:1": 996
+  },
+  "conflicting_duplicate_groups": 0,
+  "dropped": {
+    "redundant_duplicate_rows": 148,
+    "short_under_3_words": 1
+  },
+  "duplicate_groups": 140,
+  "encodings": {
+    "sorted_data_acl/books/negative.review": "utf-8",
+    "sorted_data_acl/books/positive.review": "utf-8",
+    "sorted_data_acl/dvd/negative.review": "utf-8",
+    "sorted_data_acl/dvd/positive.review": "utf-8",
+    "sorted_data_acl/electronics/negative.review": "utf-8",
+    "sorted_data_acl/electronics/positive.review": "utf-8",
+    "sorted_data_acl/kitchen_&_housewares/negative.review": "utf-8",
+    "sorted_data_acl/kitchen_&_housewares/positive.review": "utf-8"
+  },
+  "manifest_sha256": "2246cc58240e3a3b17b6636861bd99628a69a54ed5e700a21d4d45fb4931b60a",
+  "min_words": 3,
+  "pipeline_version": "1.1",
+  "rating_distribution": {
+    "0:1.0": 2421,
+    "0:2.0": 1579,
+    "1:4.0": 1121,
+    "1:5.0": 2879
+  },
+  "raw_count": 8000,
+  "raw_distribution": {
+    "books:0": 1000,
+    "books:1": 1000,
+    "dvd:0": 1000,
+    "dvd:1": 1000,
+    "electronics:0": 1000,
+    "electronics:1": 1000,
+    "kitchen_&_housewares:0": 1000,
+    "kitchen_&_housewares:1": 1000
+  },
+  "seed": 42,
+  "splits": {
+    "test": {
+      "count": 786,
+      "distribution": {
+        "books:0": 96,
+        "books:1": 99,
+        "dvd:0": 96,
+        "dvd:1": 100,
+        "electronics:0": 98,
+        "electronics:1": 99,
+        "kitchen_&_housewares:0": 98,
+        "kitchen_&_housewares:1": 100
+      },
+      "file": "test.csv",
+      "sha256": "a8eadeabd35b3a94e8978334e2b1f22b3bba23994ab92e3b83096e49a43abf7d"
+    },
+    "train": {
+      "count": 6279,
+      "distribution": {
+        "books:0": 771,
+        "books:1": 794,
+        "dvd:0": 767,
+        "dvd:1": 795,
+        "electronics:0": 782,
+        "electronics:1": 789,
+        "kitchen_&_housewares:0": 785,
+        "kitchen_&_housewares:1": 796
+      },
+      "file": "train.csv",
+      "sha256": "ec8e4e04c88b47163449caf73f4014f02ec6237cc59bff3e14aa16c0d17dfcd1"
+    },
+    "validation": {
+      "count": 786,
+      "distribution": {
+        "books:0": 96,
+        "books:1": 99,
+        "dvd:0": 96,
+        "dvd:1": 100,
+        "electronics:0": 98,
+        "electronics:1": 99,
+        "kitchen_&_housewares:0": 98,
+        "kitchen_&_housewares:1": 100
+      },
+      "file": "val.csv",
+      "sha256": "cdf5563aa1b9d8f1a7a341662b4cd3ec2c45e82b2435e92807e8d0cc4306db0b"
+    }
+  },
+  "target_ratios": {
+    "test": 0.1,
+    "train": 0.8,
+    "validation": 0.1
+  }
+}
