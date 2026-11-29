@@ -56,12 +56,12 @@ Activate the environment (Windows PowerShell: `.venv\Scripts\Activate.ps1`; macO
 
 ### Shared training data
 
-Use the frozen split files below. If they are not included in your clone, obtain the approved shared splits bundle from the team and extract it at the repository root. Do not independently clean or resplit these files.
+Use the frozen split files below. The maintainer generates these files once using the procedure below and commits the five approved files when redistribution is authorized. If they are not included in your clone, obtain the approved shared splits bundle from the team and extract it at the repository root. Do not independently clean or resplit these files.
 
 ```text
 data/processed/
   train.csv
-  validation.csv
+  val.csv
   test.csv
   split_manifest.csv
   data_audit.json
@@ -77,7 +77,7 @@ This is optional for model developers who already have the frozen splits. Place 
 python -m src.common.prepare_data
 ```
 
-The standard-library pipeline validates the original archive checksum and generates local CSVs, a split manifest and an audit report. It does not download data or require third-party libraries. Compare the generated fingerprints with the data audit before use.
+The standard-library pipeline validates the original archive checksum and generates local CSVs, a split manifest and an audit report. It does not download data or require third-party libraries. Compare the generated fingerprints with the data audit before use. Commit only train.csv, val.csv, test.csv, split_manifest.csv and data_audit.json; reviews.csv is a local intermediate. The manifest and audit retain the logical split name `validation`.
 
 Only share the original archive or frozen review CSVs in private Git if the dataset's redistribution terms and course requirements permit it. Otherwise use an authorized shared location or verified local copies. Raw reviewer metadata must not be used for prediction.
 
