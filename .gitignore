@@ -6,7 +6,7 @@ venv/
 .ipynb_checkpoints/
 .pytest_cache/
 .env
-# Data and generated artifacts (never commit raw reviews)
+# Ignore data and generated artifacts by default
 data/raw/*
 data/processed/*
 data/external/*
@@ -15,11 +15,12 @@ artifacts/*
 !artifacts/README.md
 *.tar.gz
 *.gz
+# Only track this exact archive if redistribution is authorized
+!data/raw/domain_sentiment_data.tar.gz
 *.pt
 *.pth
 *.safetensors
 *.ckpt
-# Local caches and editor settings
 .cache/
 .vscode/
 .DS_Store
