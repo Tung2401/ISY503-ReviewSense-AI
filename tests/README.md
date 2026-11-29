@@ -1,3 +1,9 @@
-# Tests
+# Dataset verification
 
-Planned: parser, split integrity, duplicate leakage, label mapping, model adapters and end-to-end web input/prediction tests.
+Run from the repository root before training:
+
+```bash
+python -m unittest discover -s tests -p test_data_pipeline.py -v
+```
+
+The seven checks verify independently pinned hashes, file inventory, schema/counts/labels, normalized exact-text and ID uniqueness, split manifest membership, audit consistency, and an optional local `reviews.csv`. No third-party packages are needed. The tests do not write to the dataset. A nonzero exit status means do not train: inspect the named file and restore the approved version with the maintainer. The inventory covers `data/raw/` and `data/processed/` only; always explicitly load the canonical files. Exact-text checks do not detect every near duplicate or semantic label error. Model integration tests will be added when model adapters exist.
