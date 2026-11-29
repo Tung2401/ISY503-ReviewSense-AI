@@ -92,8 +92,8 @@ class FrozenDataTests(unittest.TestCase):
         for rows in self.rows.values():
             for row in rows:
                 rid, key = row["review_id"], normalized(row["review_text"])
-                self.assertNotIn(rid, ids, "Duplicate review ID")
-                self.assertNotIn(key, texts, "Duplicate normalized text")
+                self.assertTrue(rid not in ids, f"Duplicate review ID: {rid}")
+                self.assertTrue(key not in texts, f"Duplicate normalized text at {rid}")
                 ids.add(rid)
                 texts.add(key)
         self.assertEqual(len(ids), 7851)
@@ -104,7 +104,7 @@ class FrozenDataTests(unittest.TestCase):
         observed = {row["review_id"]: row["split"] for row in self.manifest}
         self.assertEqual(len(self.manifest), 7851)
         self.assertEqual(len(observed), len(self.manifest), "Duplicate manifest IDs")
-        self.assertEqual(observed, expected)
+        self.assertTrue(observed == expected, "Manifest does not match frozen split membership")
 
     def test_06_audit_consistency(self):
         audit = self.audit
@@ -134,7 +134,7 @@ class FrozenDataTests(unittest.TestCase):
             observed = {row["review_id"]: row for row in rows}
             self.assertEqual(len(rows), 7851)
             self.assertEqual(len(observed), len(rows))
-            self.assertEqual(observed, expected, "Local intermediate differs from frozen splits")
+            self.assertTrue(observed == expected, "Local intermediate differs from frozen splits")
 
 
 if __name__ == "__main__":
