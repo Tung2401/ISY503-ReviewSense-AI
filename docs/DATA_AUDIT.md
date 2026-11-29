@@ -1,6 +1,6 @@
-# Phase 2 data audit
+# Dataset audit
 
-The Python pipeline was executed twice on the supplied archive with identical outputs.
+Dataset version 1.0 establishes the frozen split fingerprints below. Pipeline version 1.1 changes the validation filename to `val.csv` while preserving the logical split name `validation` and the split membership.
 
 | Item | Count |
 | --- | ---: |
