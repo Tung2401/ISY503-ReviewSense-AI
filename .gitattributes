@@ -1,0 +1,5 @@
+# Preserve deterministic dataset hashes across Windows/macOS/Linux
+/data/processed/*.csv text eol=lf
+/data/processed/*.json text eol=lf
+*.py text eol=lf
+*.tar.gz binary
