@@ -69,6 +69,27 @@ data/processed/
 
 Each review row includes `review_id`, `review_text`, `category`, `label` and `rating`. The prediction input is review_text only. Labels are 0 (negative) and 1 (positive). Category and rating are audit metadata.
 
+### Verify the frozen dataset (before every training run)
+
+Run the read-only standard-library preflight from the repository root:
+
+```bash
+python -m unittest discover -s tests -p test_data_pipeline.py -v
+```
+
+All seven checks must pass. The suite compares the original archive and five approved files against independently pinned SHA-256 fingerprints, checks schema, counts, rating/label agreement, split membership, duplicate text and audit consistency, and rejects unexpected files under `data/raw/` and `data/processed/`. The optional generated `reviews.csv` is permitted only if it agrees with the frozen splits. Do not bypass a failure or regenerate splits independently; contact the data maintainer and restore the approved version. Model code should explicitly load `train.csv` and `val.csv` rather than discover data via wildcards; reserve `test.csv` for final evaluation. See [test instructions](tests/README.md).
+
+### Exploratory data analysis (optional)
+
+Install the separate EDA dependencies and open the notebook:
+
+```bash
+python -m pip install -r requirements-eda.txt
+python -m jupyterlab
+```
+
+Open [notebooks/01_data_exploration.ipynb](notebooks/01_data_exploration.ipynb) and run all cells. The notebook requires the preflight to pass, uses training text only and aggregate audit metadata for held-out splits, and does not modify the dataset. See [notebook instructions](notebooks/README.md).
+
 ### Reproduce the data (maintainers and assessors)
 
 This is optional for model developers who already have the frozen splits. Place the exact source archive at `data/raw/domain_sentiment_data.tar.gz` and run:
@@ -100,6 +121,7 @@ src/common/       Shared preparation and utilities
 src/models/       Independent model workspaces
 artifacts/        Local model weights and preprocessing artifacts
 results/          Experiment reports and figures
+notebooks/        Read-only exploratory analysis
 webapp/           Shared application workspace
 tests/            Verification and integration tests
 docs/             Protocols, project plan and contribution log
@@ -115,7 +137,7 @@ Use feature branches and reviewed pull requests. Document actual work in [Contri
 
 ## Implementation status
 
-Shared data preparation is implemented; model workspaces and application workspace are initialized. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
+Shared data preparation, frozen splits, data integrity checks and exploratory analysis are implemented; model workspaces and application workspace are initialized. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
 
 ## Reference
 
