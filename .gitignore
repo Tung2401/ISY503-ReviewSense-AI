@@ -17,6 +17,12 @@ artifacts/*
 *.gz
 # Only track this exact archive if redistribution is authorized
 !data/raw/domain_sentiment_data.tar.gz
+# Approved frozen dataset (only if redistribution is authorized)
+!data/processed/train.csv
+!data/processed/validation.csv
+!data/processed/test.csv
+!data/processed/split_manifest.csv
+!data/processed/data_audit.json
 *.pt
 *.pth
 *.safetensors
