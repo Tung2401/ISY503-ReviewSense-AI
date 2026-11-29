@@ -17,7 +17,8 @@ LABELS = {"negative": 0, "positive": 1}
 FIELDS = ["review_id", "review_text", "category", "label", "rating"]
 SEED = 42
 MIN_WORDS = 3
-VERSION = "1.0"
+VERSION = "1.1"
+SPLIT_FILES = {"train": "train.csv", "validation": "val.csv", "test": "test.csv"}
 
 def digest(path):
     h = hashlib.sha256()
@@ -128,7 +129,7 @@ def run(archive, output):
     write_csv(output / "reviews.csv", sorted(cleaned, key=rank), FIELDS)
     manifest = []
     for name, items in splits.items():
-        write_csv(output / f"{name}.csv", items, FIELDS)
+        write_csv(output / SPLIT_FILES[name], items, FIELDS)
         manifest.extend({"review_id": r["review_id"], "split": name} for r in items)
     write_csv(output / "split_manifest.csv", manifest, ["review_id", "split"])
     audit = dict(pipeline_version=VERSION, archive_sha256=sha, seed=SEED,
@@ -138,8 +139,8 @@ def run(archive, output):
                  raw_distribution=distribution(raw), cleaned_distribution=distribution(cleaned),
                  rating_distribution=dict(sorted(Counter(f"{r['label']}:{r['rating']}" for r in raw).items())),
                  encodings=encodings,
-                 splits={name: {"count": len(items), "distribution": distribution(items),
-                                "sha256": digest(output / f"{name}.csv")} for name, items in splits.items()},
+                 splits={name: {"count": len(items), "file": SPLIT_FILES[name], "distribution": distribution(items),
+                                "sha256": digest(output / SPLIT_FILES[name])} for name, items in splits.items()},
                  manifest_sha256=digest(output / "split_manifest.csv"))
     (output / "data_audit.json").write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Raw: {len(raw)} | Clean: {len(cleaned)} | Dropped: {sum(dropped.values())}")
