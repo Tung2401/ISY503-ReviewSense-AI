@@ -4,7 +4,7 @@ project:
 data:
   archive: data/raw/domain_sentiment_data.tar.gz
   train_path: data/processed/train.csv
-  validation_path: data/processed/validation.csv
+  validation_path: data/processed/val.csv
   test_path: data/processed/test.csv
   text_column: review_text
   label_column: label
