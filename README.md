@@ -1,17 +1,122 @@
-# ISY503-ReviewSense-AI
-A collaborative NLP sentiment analysis project comparing TextCNN, BiLSTM and DistilBERT on Amazon product reviews, with a shared evaluation framework and web application.
+# ReviewSense AI
 
-## Phase 2: Prepare the shared dataset
-Python 3.10+; no third-party packages needed for this step.
+**Amazon Product Review Sentiment Analysis | ISY503 Intelligent Systems**
 
-1. Place the original shared archive at data/raw/domain_sentiment_data.tar.gz. No online download is performed. The binary archive is not yet committed; confirm redistribution rights before sharing it in Git.
-2. From the repository root run:
+ReviewSense AI is a collaborative NLP project that compares three neural network approaches to binary sentiment classification on Amazon product reviews. The selected model will power an interactive application that classifies English review text as positive or negative.
+
+## Objectives
+
+- Train and compare TextCNN, BiLSTM and DistilBERT under a consistent evaluation protocol.
+- Evaluate generalization on held-out reviews and independently designed challenge examples.
+- Deploy a trained neural network through an accessible web interface.
+- Document reproducibility, ethical considerations and individual contributions.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Original Amazon dataset] --> B[Shared data preparation]
+    B --> C[Frozen train / validation / test splits]
+    C --> D[TextCNN]
+    C --> E[BiLSTM]
+    C --> F[DistilBERT]
+    D --> G[Common evaluation]
+    E --> G
+    F --> G
+    G --> H[Selected model]
+    H --> I[Web application]
+```
+
+## Dataset
+
+The project uses the [Multi-Domain Sentiment Dataset](https://www.cs.jhu.edu/~mdredze/datasets/sentiment/index2.html), covering books, DVDs, electronics and kitchen products. Only the labelled positive and negative reviews are used.
+
+| Split | Reviews | Approximate share |
+| --- | ---: | ---: |
+| Training | 6,279 | 80% |
+| Validation | 786 | 10% |
+| Test | 786 | 10% |
+| Total | 7,851 | 100% |
+
+Common preparation includes Unicode and whitespace normalization, HTML entity decoding, short/invalid review filtering, exact normalized-text deduplication and deterministic stratified splitting (seed 42). Negation, punctuation and spelling are retained for model-specific processing.
+
+See [Data protocol](docs/DATA_PROTOCOL.md) and [Data audit](docs/DATA_AUDIT.md) for methodology, counts and SHA-256 fingerprints.
+
+## Getting started
+
+Python 3.10+ is recommended. Clone the repository:
+
+```bash
+git clone https://github.com/Tung2401/ISY503-ReviewSense-AI.git
+cd ISY503-ReviewSense-AI
+python -m venv .venv
+```
+
+Activate the environment (Windows PowerShell: `.venv\Scripts\Activate.ps1`; macOS/Linux: `source .venv/bin/activate`). Model-specific dependencies and training commands belong in each model's README.
+
+### Shared training data
+
+Use the frozen split files below. If they are not included in your clone, obtain the approved shared splits bundle from the team and extract it at the repository root. Do not independently clean or resplit these files.
+
+```text
+data/processed/
+  train.csv
+  validation.csv
+  test.csv
+  split_manifest.csv
+  data_audit.json
+```
+
+Each review row includes `review_id`, `review_text`, `category`, `label` and `rating`. The prediction input is review_text only. Labels are 0 (negative) and 1 (positive). Category and rating are audit metadata.
+
+### Reproduce the data (maintainers and assessors)
+
+This is optional for model developers who already have the frozen splits. Place the exact source archive at `data/raw/domain_sentiment_data.tar.gz` and run:
 
 ```bash
 python -m src.common.prepare_data
 ```
 
-3. Use data/processed/train.csv, validation.csv and test.csv. Do not resplit. Fit learned preprocessing on train only.
-4. Verify data_audit.json and split_manifest.csv against docs/DATA_AUDIT.md.
+The standard-library pipeline validates the original archive checksum and generates local CSVs, a split manifest and an audit report. It does not download data or require third-party libraries. Compare the generated fingerprints with the data audit before use.
 
-The pipeline was executed twice on the supplied archive with matching outputs. Generated review CSVs remain local. Model implementations and the web app are subsequent phases.
+Only share the original archive or frozen review CSVs in private Git if the dataset's redistribution terms and course requirements permit it. Otherwise use an authorized shared location or verified local copies. Raw reviewer metadata must not be used for prediction.
+
+## Model development
+
+| Model | Approach | Workspace |
+| --- | --- | --- |
+| TextCNN | Convolutional neural network | [src/models/textcnn](src/models/textcnn/) |
+| BiLSTM | Bidirectional recurrent neural network | [src/models/bilstm](src/models/bilstm/) |
+| DistilBERT | Fine-tuned pretrained transformer | [src/models/distilbert](src/models/distilbert/) |
+
+All model developers use the same frozen review IDs and splits. Fit learned tokenizers/vocabularies on training only; architecture-specific encoding, padding and batching are permitted. Tune and select models using validation macro F1, with accuracy and deployment cost as secondary criteria. Keep test data out of training, tuning and model selection. Record real metrics, training settings, model artifacts and limitations.
+
+## Repository layout
+
+```text
+configs/          Shared experiment configuration
+data/             Source archive and prepared splits
+src/common/       Shared preparation and utilities
+src/models/       Independent model workspaces
+artifacts/        Local model weights and preprocessing artifacts
+results/          Experiment reports and figures
+webapp/           Shared application workspace
+tests/            Verification and integration tests
+docs/             Protocols, project plan and contribution log
+```
+
+## Evaluation and responsible AI
+
+Report accuracy, per-class precision/recall, macro F1, confusion matrices and per-domain performance using a consistent protocol. Investigate rating-derived label bias, linguistic variation, misleading predictions and privacy risks. The binary classifier is not a reliable measure of every ambiguous, neutral or sarcastic statement.
+
+## Collaboration
+
+Use feature branches and reviewed pull requests. Document actual work in [Contributions](docs/CONTRIBUTIONS.md). See the [Project plan](docs/PROJECT_PLAN.md) for proposed responsibilities and assessment requirements. Never commit credentials, virtual environments, arbitrary raw data or large model checkpoints.
+
+## Implementation status
+
+Shared data preparation is implemented; model workspaces and application workspace are initialized. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
+
+## Reference
+
+Blitzer, J., Dredze, M., & Pereira, F. (2007). Biographies, Bollywood, boom-boxes and blenders: Domain adaptation for sentiment classification. In *Proceedings of the 45th Annual Meeting of the Association of Computational Linguistics* (pp. 440–447). https://aclanthology.org/P07-1056/
