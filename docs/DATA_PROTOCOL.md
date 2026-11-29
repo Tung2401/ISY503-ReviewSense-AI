@@ -1,4 +1,4 @@
-# Proposed shared data protocol
+# Shared data protocol
 
 Source: https://www.cs.jhu.edu/~mdredze/datasets/sentiment/index2.html
 
@@ -15,7 +15,7 @@ Use the official domain_sentiment_data.tar.gz archive. Use positive.review and n
 Parse pseudo-XML carefully, decode entities, normalize whitespace, retain negation and meaningful punctuation. Audit missing text, short/invalid reviews and duplicate or contradictory labels; document removal rules and counts. Remove or group duplicates before splitting. Avoid reviewer identifiers and other unnecessary metadata.
 
 ## Splits
-Implemented approximately 80/10/10 with seed 42 using deterministic hash ordering stratified by category and label. Save train.csv, validation.csv, test.csv and split_manifest.csv; include dataset hash and split IDs. Freeze the exact split for all three models. Fit vocabulary or any learned preprocessing only on training data. Each architecture may have its own tokenizer and padding rules. Preserve preprocessing artifacts for inference. Do not use rating/category as model inputs.
+Implemented approximately 80/10/10 with seed 42 using deterministic hash ordering stratified by category and label. Save train.csv, val.csv, test.csv, split_manifest.csv and data_audit.json; include dataset hash and split IDs. The logical validation split remains named `validation` in the manifest and audit. Freeze the exact split for all three models. Fit vocabulary or any learned preprocessing only on training data. Each architecture may have its own tokenizer and padding rules. Preserve preprocessing artifacts for inference. Do not use rating/category as model inputs.
 
 ## Implemented pipeline
 Run `python -m src.common.prepare_data`. Reads labelled members directly without extracting unlabelled files, normalizes Unicode and whitespace, decodes entities, drops empty and fewer-than-three-word reviews, removes normalized exact duplicates, and drops conflicting-label duplicate groups. Retains negation, spelling, casing and punctuation. Outputs CSVs, manifest and audit. See DATA_AUDIT.md. The short-review threshold is provisional; valid short reviews can be excluded.
