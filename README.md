@@ -44,15 +44,24 @@ See [Data protocol](docs/DATA_PROTOCOL.md) and [Data audit](docs/DATA_AUDIT.md) 
 
 ## Getting started
 
-Python 3.10+ is recommended. Clone the repository:
+Use 64-bit Python 3.11.x and the pinned shared model dependencies. Clone the repository:
 
 ```bash
 git clone https://github.com/Tung2401/ISY503-ReviewSense-AI.git
 cd ISY503-ReviewSense-AI
-python -m venv .venv
 ```
 
-Activate the environment (Windows PowerShell: `.venv\Scripts\Activate.ps1`; macOS/Linux: `source .venv/bin/activate`). Model-specific dependencies and training commands belong in each model's README.
+Create an isolated Conda or virtual environment and select the appropriate CPU/CUDA/macOS PyTorch build before installing `requirements.txt`. Follow the [environment setup guide](docs/ENVIRONMENT.md) for platform-specific commands. Do not install into Conda base or silently change dependency versions.
+
+After installing the correct PyTorch wheel:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+python -m src.common.check_environment
+```
+
+The environment check verifies the pinned direct dependencies, reports accelerator availability and runs a synthetic neural-network forward pass without accessing the dataset or downloading weights. All checks must pass before training. The standard-library data pipeline and dataset tests can run independently of the ML dependencies.
 
 ### Shared training data
 
@@ -137,7 +146,7 @@ Use feature branches and reviewed pull requests. Document actual work in [Contri
 
 ## Implementation status
 
-Shared data preparation, frozen splits, data integrity checks and exploratory analysis are implemented; model workspaces and application workspace are initialized. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
+Shared data preparation, frozen splits, data integrity checks, exploratory analysis and reference development environment are implemented; model workspaces and application workspace are initialized. Environment installation must be verified on each developer's machine. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
 
 ## Reference
 
