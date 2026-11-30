@@ -1,8 +1,18 @@
-# TextCNN — randomly initialized baseline
+# TextCNN — from-scratch sentiment classification
 
 TextCNN V1 uses trainable embeddings, parallel 1D convolutions (kernels 3, 4, 5), ReLU, masked global max pooling, dropout and a one-logit binary classifier. All weights are initialized locally; no pretrained embeddings or model weights are used. The architecture is inspired by Kim (2014), not copied from an external implementation.
 
-## Run from the repository root
+## Trained versions
+
+| Version | Architecture | Validation accuracy | Macro F1 |
+| --- | --- | ---: | ---: |
+| V1 (this directory) | Kernels 3/4/5, max pooling, Adam | 82.44% | 0.8244 |
+| [V2](v2/) | Embedding dropout and AdamW | 82.95% | 0.8295 |
+| [V3](v3/) | Kernels 2/3/4/5, masked max and mean pooling | 83.33% | 0.8330 |
+
+All three runs use the same frozen dataset, train-only vocabulary, seed 42 and validation checkpoint criterion. V3 is the current local website model. Results and artifacts are stored under `results/textcnn/VERSION/` and `artifacts/textcnn/VERSION/`. Final group selection and held-out test evaluation are pending.
+
+## Reproduce V1 from the repository root
 
 Activate the approved Python 3.11 environment first. No additional libraries are needed.
 
@@ -15,13 +25,13 @@ python -m unittest discover -s tests -p test_textcnn.py -v
 Optional one-epoch end-to-end check (uses the full training and validation splits; output is separate from V1):
 
 ```bash
-python -m src.models.textcnn.train --run smoke --epochs 1 --device cpu --threads 4
+python -m src.models.textcnn.train --run v1-smoke --epochs 1 --device cpu --threads 4
 ```
 
-Train the baseline:
+Reproduce the baseline with a fresh run name (the committed v1 output already exists):
 
 ```bash
-python -m src.models.textcnn.train --run v1 --device cpu --threads 4
+python -m src.models.textcnn.train --run v1-repro --device cpu --threads 4
 ```
 
 Choose the thread count for your VM; check `nproc`. Do not run concurrent training jobs on a small CPU instance. The default config is `configs/textcnn.yaml`. Training runs for at most 20 epochs with early stopping patience 3. The checkpoint with highest validation macro F1 is reloaded for final validation; ties retain the earlier checkpoint. Validation does not update model weights. The held-out test split is never loaded by this training program.
@@ -38,7 +48,7 @@ Each run writes independent results to `results/textcnn/RUN/` and weights/vocabu
 - `loss_curve.png`, `performance_curve.png`, `confusion_matrix.png`: validation analysis
 - `best_model.pt`, `vocab.json`, `config.json` in artifacts: required together for inference
 
-Run names such as v2 and v3 keep experiments separate. Copy the baseline YAML to a new version-specific config, modify justified hyperparameters and pass `--config configs/textcnn_v2.yaml --run v2`. Compare validation results only. Keep the original V1 config and output. Test evaluation and website inference will be implemented after model selection. Do not commit weights, review text, or fabricated results. Review and document actual student contributions and AI assistance.
+V2 and V3 have independent model code, config and training commands in their own directories. Do not run V1 under another version's name. Preserve all recorded experiments; use a fresh version or reproduction name. The local web application loads the committed V3 artifacts via the webapp predictor. Held-out evaluation remains pending. Review and document actual student contributions and AI assistance.
 
 ## Reference
 
