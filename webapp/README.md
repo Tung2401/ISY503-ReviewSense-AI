@@ -18,7 +18,16 @@ python run_web.py
 
 Keep the terminal open while using the website. Press Ctrl+C to stop it before starting another server on port 8501. On the same machine, open http://127.0.0.1:8501.
 
-On Google Cloud Workbench, retain the machine-specific .streamlit/config.toml containing the exact authenticated Workbench origin in server.corsAllowedOrigins. Open the same Workbench URL ending in /proxy/8501/. The launcher preserves allowed origins, enables CORS and XSRF protections, disables WebSocket compression and binds only to loopback. Do not publish the machine-specific configuration or open a public firewall port. SSH forwarding is an alternative if the proxy is unavailable.
+On Google Cloud Workbench, retain the machine-specific .streamlit/config.toml containing the exact authenticated Workbench origin in server.corsAllowedOrigins. The launcher reads allowed Workbench origins and prints the corresponding authenticated URL ending in /proxy/8501/; Ctrl+Click it after Streamlit starts. The launcher preserves allowed origins, enables CORS and XSRF protections, disables WebSocket compression and binds only to loopback. Do not publish the machine-specific configuration or open a public firewall port. SSH forwarding is an alternative if the proxy is unavailable.
+
+Example machine-specific configuration for Workbench only (replace the example with your own exact HTTPS origin; do not commit this file):
+
+```toml
+[server]
+corsAllowedOrigins = ["https://YOUR-WORKBENCH-HOST.notebooks.googleusercontent.com"]
+```
+
+The launcher provides the remaining server options. On a personal computer no Workbench configuration is needed.
 
 ## Analyse multiple reviews
 
