@@ -4,7 +4,7 @@
 
 Use 64-bit CPython 3.11.x and the direct dependency pins in [requirements.txt](../requirements.txt). These are the common reference versions for TextCNN, BiLSTM and DistilBERT, not a complete transitive lockfile. Platform-specific PyTorch builds may differ. Do not independently upgrade the shared requirements; discuss and review any change.
 
-The standard-library data preparation and validation commands do not require the ML environment. The optional EDA environment is documented separately. Website dependencies will be added with the web application.
+The standard-library data preparation and validation commands do not require the ML environment. The optional EDA environment is documented separately. The website uses separate Streamlit dependencies in [webapp/requirements.txt](../webapp/requirements.txt); install them only for inference/demo work. See the [web guide](../webapp/README.md).
 
 ## 1. Create an isolated environment
 
@@ -71,9 +71,12 @@ python -m pip install -r requirements.txt
 python -m pip check
 python -m src.common.check_environment
 python -m unittest discover -s tests -p test_data_pipeline.py -v
+python -m unittest discover -s tests -p test_common_framework.py -v
 ```
 
 The environment check verifies Python and all direct dependency versions (accepting PyTorch CPU/CUDA local version suffixes), imports core packages, checks a tiny CPU tensor operation and a synthetic DistilBERT forward pass without downloading weights or reading review data. It also reports detected CUDA and MPS capabilities. Use `--device cuda` or `--device mps` to explicitly smoke-test that accelerator; CPU is the default. A failure means fix the environment before training. No actual model training is performed.
+
+TextCNN V1–V3 recorded Python 3.11.18 and PyTorch 2.9.1+cpu with four CPU threads on the training VM. This is observed training metadata, not a guarantee of identical results on other machines.
 
 ## 4. Record experiment environment
 
