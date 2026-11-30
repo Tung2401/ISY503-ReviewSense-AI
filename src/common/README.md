@@ -1,5 +1,9 @@
 # Shared code
 
-Implemented: prepare_data.py — fixed archive verification, labelled review parsing, normalization, filtering, deduplication, deterministic stratified splitting and audit. Run `python -m src.common.prepare_data` from the repository root. Standard library only.
+- `prepare_data.py`: reproduce the frozen dataset (maintainers only).
+- `check_environment.py`: verify the reference environment.
+- `data_loader.py`: load canonical train/validation splits; test access is separate.
+- `utils.py`: seed and device selection.
+- `metrics.py`: consistent binary sentiment evaluation.
 
-Next: shared metrics and inference contract. Do not import model-specific tokenizers here.
+See the [model development guide](../../docs/MODEL_DEVELOPMENT.md) for examples. No model-specific tokenizers, training loops or web adapters are implemented here.
