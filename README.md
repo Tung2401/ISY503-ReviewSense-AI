@@ -121,6 +121,10 @@ Only share the original archive or frozen review CSVs in private Git if the data
 
 All model developers use the same frozen review IDs and splits. Fit learned tokenizers/vocabularies on training only; architecture-specific encoding, padding and batching are permitted. Tune and select models using validation macro F1, with accuracy and deployment cost as secondary criteria. Keep test data out of training, tuning and model selection. Record real metrics, training settings, model artifacts and limitations.
 
+### Shared model utilities
+
+Follow the [model development guide](docs/MODEL_DEVELOPMENT.md) for the common loader, seed/device utilities, evaluation metrics and output conventions. Before development, run the existing dataset preflight and `python -m unittest discover -s tests -p test_common_framework.py -v` in the approved environment. Individual members implement their own architectures and training loops.
+
 ## Repository layout
 
 ```text
@@ -146,7 +150,7 @@ Use feature branches and reviewed pull requests. Document actual work in [Contri
 
 ## Implementation status
 
-Shared data preparation, frozen splits, data integrity checks, exploratory analysis and reference development environment are implemented; model workspaces and application workspace are initialized. Environment installation must be verified on each developer's machine. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
+Shared data preparation, frozen splits, data integrity checks, exploratory analysis and reference development environment and minimal shared model utilities are implemented; model workspaces and application workspace are initialized. Environment installation must be verified on each developer's machine. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
 
 ## Reference
 
