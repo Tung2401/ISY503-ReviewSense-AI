@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -16,6 +17,8 @@ st.set_page_config(page_title="ReviewSense AI", page_icon="💬", layout="center
 
 @st.cache_resource
 def load_predictor():
+    # Limit CPU contention for interactive, single-review inference.
+    torch.set_num_threads(2)
     return Predictor()
 
 
@@ -28,17 +31,43 @@ except (OSError, ValueError, RuntimeError, KeyError) as exc:
     st.error(f"Could not load the V3 model: {exc}")
     st.stop()
 
-with st.form("review_form"):
-    review = st.text_area("Enter an English product review", height=160,
-                          max_chars=MAX_CHARS, placeholder="Type or paste a review...")
-    submitted = st.form_submit_button("Analyse sentiment", type="primary")
+def reset_prediction():
+    """Clear only the current result; keep the cached trained model."""
+    st.session_state["prediction"] = None
+    st.session_state["prediction_error"] = None
 
+
+def clear_review():
+    st.session_state["review_text"] = ""
+    reset_prediction()
+
+
+st.session_state.setdefault("prediction", None)
+st.session_state.setdefault("prediction_error", None)
+review = st.text_area(
+    "Enter an English product review", height=160, key="review_text",
+    max_chars=MAX_CHARS, placeholder="Type or paste a review...",
+    on_change=reset_prediction,
+)
+left, right = st.columns([2, 1])
+submitted = left.button("Analyse sentiment", type="primary", key="analyse")
+right.button("Clear / New review", key="clear", on_click=clear_review)
+
+# Each click performs a fresh forward pass. No form submission state is reused.
 if submitted:
-    st.session_state.pop("prediction", None)
+    reset_prediction()
     try:
-        st.session_state["prediction"] = predictor.predict(review)
+        with st.spinner("Analysing review..."):
+            st.session_state["prediction"] = predictor.predict(review)
     except ValueError as exc:
-        st.warning(str(exc))
+        st.session_state["prediction_error"] = str(exc)
+    except RuntimeError:
+        st.session_state["prediction_error"] = (
+            "Inference failed. Try again; if the error persists, check the server terminal."
+        )
+
+if st.session_state["prediction_error"]:
+    st.warning(st.session_state["prediction_error"])
 
 result = st.session_state.get("prediction")
 if result is not None:
@@ -46,7 +75,7 @@ if result is not None:
     if result["label"] == 1:
         st.success(result["sentiment"])
     else:
-        st.error(result["sentiment"])
+        st.info(result["sentiment"])
     left, right = st.columns(2)
     left.metric("Positive score", f'{result["positive_score"]:.2%}')
     right.metric("Negative score", f'{result["negative_score"]:.2%}')
