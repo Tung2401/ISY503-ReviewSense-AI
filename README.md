@@ -2,11 +2,11 @@
 
 **Amazon Product Review Sentiment Analysis | ISY503 Intelligent Systems**
 
-ReviewSense AI is a collaborative NLP project that compares three neural network approaches to binary sentiment classification on Amazon product reviews. The selected model will power an interactive application that classifies English review text as positive or negative.
+ReviewSense AI is a collaborative NLP project that compares three neural network approaches to binary sentiment classification on Amazon product reviews. The application currently uses TextCNN V3 and will use the final selected model that classifies English review text as positive or negative.
 
 ## Objectives
 
-- Train and compare TextCNN, BiLSTM and DistilBERT under a consistent evaluation protocol.
+- Train and compare three neural networks under a consistent evaluation protocol (TextCNN, BiLSTM and a third model, provisionally DistilBERT).
 - Evaluate generalization on held-out reviews and independently designed challenge examples.
 - Deploy a trained neural network through an accessible web interface.
 - Document reproducibility, ethical considerations and individual contributions.
@@ -23,8 +23,9 @@ flowchart TD
     D --> G[Common evaluation]
     E --> G
     F --> G
-    G --> H[Selected model]
-    H --> I[Web application]
+    G --> H[Final model selection]
+    D --> J[Current TextCNN V3 local app]
+    H --> I[Final web integration]
 ```
 
 ## Dataset
@@ -65,7 +66,7 @@ The environment check verifies the pinned direct dependencies, reports accelerat
 
 ### Shared training data
 
-Use the frozen split files below. The maintainer generates these files once using the procedure below and commits the five approved files when redistribution is authorized. If they are not included in your clone, obtain the approved shared splits bundle from the team and extract it at the repository root. Do not independently clean or resplit these files.
+Use the frozen split files below. The exact source archive and five frozen files are currently tracked in the restricted repository. Obtain verified copies from the team if they are unavailable. Redistribution permission still needs confirmation; do not publish the repository or dataset without authorization. Do not independently clean or resplit these files.
 
 ```text
 data/processed/
@@ -86,7 +87,7 @@ Run the read-only standard-library preflight from the repository root:
 python -m unittest discover -s tests -p test_data_pipeline.py -v
 ```
 
-All seven checks must pass. The suite compares the original archive and five approved files against independently pinned SHA-256 fingerprints, checks schema, counts, rating/label agreement, split membership, duplicate text and audit consistency, and rejects unexpected files under `data/raw/` and `data/processed/`. The optional generated `reviews.csv` is permitted only if it agrees with the frozen splits. Do not bypass a failure or regenerate splits independently; contact the data maintainer and restore the approved version. Model code should explicitly load `train.csv` and `val.csv` rather than discover data via wildcards; reserve `test.csv` for final evaluation. See [test instructions](tests/README.md).
+All seven checks must pass. The suite compares the original archive and five approved files against independently pinned SHA-256 fingerprints, checks schema, counts, rating/label agreement, split membership, duplicate text and audit consistency, and rejects unexpected files under `data/raw/` and `data/processed/`. The optional generated `reviews.csv` is permitted only if it agrees with the frozen splits. Jupyter may create .ipynb_checkpoints inside data folders; remove or relocate those generated copies only, then rerun the checks. Do not bypass a failure or regenerate splits independently; contact the data maintainer and restore the approved version. Model code should explicitly load `train.csv` and `val.csv` rather than discover data via wildcards; reserve `test.csv` for final evaluation. See [test instructions](tests/README.md).
 
 ### Exploratory data analysis (optional)
 
@@ -115,15 +116,36 @@ Only share the original archive or frozen review CSVs in private Git if the data
 
 | Model | Approach | Workspace |
 | --- | --- | --- |
-| TextCNN | Convolutional neural network | [src/models/textcnn](src/models/textcnn/) |
-| BiLSTM | Bidirectional recurrent neural network | [src/models/bilstm](src/models/bilstm/) |
-| DistilBERT | Fine-tuned pretrained transformer | [src/models/distilbert](src/models/distilbert/) |
+| TextCNN (V1–V3 trained) | Convolutional neural network | [src/models/textcnn](src/models/textcnn/) |
+| BiLSTM (pending) | Bidirectional recurrent neural network | [src/models/bilstm](src/models/bilstm/) |
+| DistilBERT (provisional; pending approval) | Base transformer fine-tuning if permitted; otherwise agree on a from-scratch model | [src/models/distilbert](src/models/distilbert/) |
 
 All model developers use the same frozen review IDs and splits. Fit learned tokenizers/vocabularies on training only; architecture-specific encoding, padding and batching are permitted. Tune and select models using validation macro F1, with accuracy and deployment cost as secondary criteria. Keep test data out of training, tuning and model selection. Record real metrics, training settings, model artifacts and limitations.
 
 ### Shared model utilities
 
 Follow the [model development guide](docs/MODEL_DEVELOPMENT.md) for the common loader, seed/device utilities, evaluation metrics and output conventions. Before development, run the existing dataset preflight and `python -m unittest discover -s tests -p test_common_framework.py -v` in the approved environment. Individual members implement their own architectures and training loops.
+
+### TextCNN validation performance
+
+| Version | Accuracy | Macro F1 | ROC-AUC | Validation loss |
+| --- | ---: | ---: | ---: | ---: |
+| [V1](results/textcnn/v1/) | 82.44% | 0.8244 | 0.9008 | 0.4490 |
+| [V2](results/textcnn/v2/) | 82.95% | 0.8295 | 0.9013 | 0.4139 |
+| [V3](results/textcnn/v3/) | 83.33% | 0.8330 | 0.9044 | 0.4083 |
+
+V3 is the current TextCNN choice, not the final winner across the three group models. Each experiment has one seed; small differences are not evidence of stable improvement. All were trained from scratch. Preserve earlier source/configuration, results and weights; create an independent version folder for new experiments. The other members should pull main and create their own feature branches, then follow the model development guide.
+
+## Local application
+
+After installing the shared environment, install Streamlit once:
+
+```bash
+python -m pip install -r webapp/requirements.txt
+python run_web.py
+```
+
+Open the printed local URL (or the authenticated Workbench proxy URL if configured). No retraining or public hosting is required. Enter a review, analyse it, then edit or clear it for another prediction. See [web application guide](webapp/README.md) for setup and tests. The app currently uses the committed V3 weights, vocabulary and configuration. Model scores are not calibrated probabilities of correctness.
 
 ## Repository layout
 
@@ -132,10 +154,11 @@ configs/          Shared experiment configuration
 data/             Source archive and prepared splits
 src/common/       Shared preparation and utilities
 src/models/       Independent model workspaces
-artifacts/        Local model weights and preprocessing artifacts
+artifacts/        Versioned model weights and preprocessing artifacts
 results/          Experiment reports and figures
 notebooks/        Read-only exploratory analysis
-webapp/           Shared application workspace
+webapp/           Local Streamlit UI and inference adapter
+run_web.py        One-command local application launcher
 tests/            Verification and integration tests
 docs/             Protocols, project plan and contribution log
 ```
@@ -146,12 +169,14 @@ Report accuracy, per-class precision/recall, macro F1, confusion matrices and pe
 
 ## Collaboration
 
-Use feature branches and reviewed pull requests. Document actual work in [Contributions](docs/CONTRIBUTIONS.md). See the [Project plan](docs/PROJECT_PLAN.md) for proposed responsibilities and assessment requirements. Never commit credentials, virtual environments, arbitrary raw data or large model checkpoints.
+Use feature branches and reviewed pull requests. Document actual work in [Contributions](docs/CONTRIBUTIONS.md). See the [Project plan](docs/PROJECT_PLAN.md) for proposed responsibilities and assessment requirements. Never commit credentials, machine-specific proxy configuration, virtual environments, arbitrary raw data or large model checkpoints. The three small TextCNN best checkpoints are already tracked in the restricted repository; future artifact sharing must follow the documented policy.
 
 ## Implementation status
 
-Shared data preparation, frozen splits, data integrity checks, exploratory analysis and reference development environment and minimal shared model utilities are implemented; model workspaces and application workspace are initialized. Environment installation must be verified on each developer's machine. Model training, comparative results and web integration are not yet available. No accuracy claims are made before evaluation.
+Shared data preparation, integrity checks, EDA and common utilities are implemented. TextCNN V1–V3 training, validation results, checkpoints and a local V3 inference application are available. BiLSTM and the third model remain to be developed; pretrained fine-tuning is provisional pending facilitator approval. Final cross-model selection, held-out evaluation, independent challenge tests, final integration and contribution reports remain outstanding. Each member must verify the environment and application on their own machine.
 
 ## Reference
 
 Blitzer, J., Dredze, M., & Pereira, F. (2007). Biographies, Bollywood, boom-boxes and blenders: Domain adaptation for sentiment classification. In *Proceedings of the 45th Annual Meeting of the Association of Computational Linguistics* (pp. 440–447). https://aclanthology.org/P07-1056/
+
+Kim, Y. (2014). Convolutional neural networks for sentence classification. In *Proceedings of EMNLP 2014* (pp. 1746–1751). https://doi.org/10.3115/v1/D14-1181
