@@ -1,0 +1,169 @@
+{
+  "model": "textcnn",
+  "version": "v3",
+  "run": "v3",
+  "split": "validation",
+  "dataset_manifest_sha256": "2246cc58240e3a3b17b6636861bd99628a69a54ed5e700a21d4d45fb4931b60a",
+  "best_epoch": 12,
+  "epochs_completed": 15,
+  "val_loss": 0.40834916441798513,
+  "training_seconds": 455.0152383420009,
+  "metrics": {
+    "n_samples": 786,
+    "accuracy": 0.8333333333333334,
+    "macro_precision": 0.8345784661438844,
+    "macro_recall": 0.8329339998963892,
+    "macro_f1": 0.8330390282581518,
+    "per_class": {
+      "negative": {
+        "precision": 0.852054794520548,
+        "recall": 0.8015463917525774,
+        "f1": 0.8260292164674635,
+        "support": 388
+      },
+      "positive": {
+        "precision": 0.8171021377672208,
+        "recall": 0.864321608040201,
+        "f1": 0.8400488400488401,
+        "support": 398
+      }
+    },
+    "confusion_matrix": [
+      [
+        311,
+        77
+      ],
+      [
+        54,
+        344
+      ]
+    ],
+    "roc_auc": 0.9043930995182096,
+    "per_domain": {
+      "books": {
+        "n_samples": 195,
+        "accuracy": 0.7743589743589744,
+        "macro_precision": 0.7802180012950573,
+        "macro_recall": 0.7732007575757576,
+        "macro_f1": 0.7726309094763621,
+        "per_class": {
+          "negative": {
+            "precision": 0.8170731707317073,
+            "recall": 0.6979166666666666,
+            "f1": 0.7528089887640449,
+            "support": 96
+          },
+          "positive": {
+            "precision": 0.7433628318584071,
+            "recall": 0.8484848484848485,
+            "f1": 0.7924528301886793,
+            "support": 99
+          }
+        },
+        "confusion_matrix": [
+          [
+            67,
+            29
+          ],
+          [
+            15,
+            84
+          ]
+        ]
+      },
+      "dvd": {
+        "n_samples": 196,
+        "accuracy": 0.8367346938775511,
+        "macro_precision": 0.8367346938775511,
+        "macro_recall": 0.836875,
+        "macro_f1": 0.8367176923877955,
+        "per_class": {
+          "negative": {
+            "precision": 0.826530612244898,
+            "recall": 0.84375,
+            "f1": 0.8350515463917526,
+            "support": 96
+          },
+          "positive": {
+            "precision": 0.8469387755102041,
+            "recall": 0.83,
+            "f1": 0.8383838383838383,
+            "support": 100
+          }
+        },
+        "confusion_matrix": [
+          [
+            81,
+            15
+          ],
+          [
+            17,
+            83
+          ]
+        ]
+      },
+      "electronics": {
+        "n_samples": 197,
+        "accuracy": 0.8578680203045685,
+        "macro_precision": 0.8580342409240924,
+        "macro_recall": 0.8578128220985364,
+        "macro_f1": 0.8578350515463917,
+        "per_class": {
+          "negative": {
+            "precision": 0.8645833333333334,
+            "recall": 0.8469387755102041,
+            "f1": 0.8556701030927835,
+            "support": 98
+          },
+          "positive": {
+            "precision": 0.8514851485148515,
+            "recall": 0.8686868686868687,
+            "f1": 0.86,
+            "support": 99
+          }
+        },
+        "confusion_matrix": [
+          [
+            83,
+            15
+          ],
+          [
+            13,
+            86
+          ]
+        ]
+      },
+      "kitchen_&_housewares": {
+        "n_samples": 198,
+        "accuracy": 0.8636363636363636,
+        "macro_precision": 0.8668693949077415,
+        "macro_recall": 0.8631632653061225,
+        "macro_f1": 0.8632141851956093,
+        "per_class": {
+          "negative": {
+            "precision": 0.898876404494382,
+            "recall": 0.8163265306122449,
+            "f1": 0.8556149732620321,
+            "support": 98
+          },
+          "positive": {
+            "precision": 0.8348623853211009,
+            "recall": 0.91,
+            "f1": 0.8708133971291866,
+            "support": 100
+          }
+        },
+        "confusion_matrix": [
+          [
+            80,
+            18
+          ],
+          [
+            9,
+            91
+          ]
+        ]
+      }
+    }
+  }
+}

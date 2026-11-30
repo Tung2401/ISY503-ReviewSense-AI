@@ -1,0 +1,16 @@
+# TextCNN V2 — regularised from-scratch TextCNN
+seed: 42
+vocab_size: 20000
+max_length: 256
+embedding_dim: 128
+kernel_sizes: [3, 4, 5]
+filters: 100
+dropout: 0.5
+embedding_dropout: 0.2
+optimizer: AdamW
+weight_decay: 0.01
+batch_size: 64
+learning_rate: 0.001
+epochs: 20
+patience: 3
+threshold: 0.5
