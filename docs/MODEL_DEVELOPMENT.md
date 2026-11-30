@@ -1,6 +1,6 @@
 # Model development guide
 
-Each member owns one model: TextCNN, BiLSTM or DistilBERT. Work in your own model directory and feature branch. The shared modules are intentionally small; architecture, tokenization, batching, training and tuning remain individual work.
+Each member owns one neural-network model. TextCNN V1–V3 are trained; BiLSTM and the third model remain pending. DistilBERT is provisional and pretrained fine-tuning requires facilitator confirmation; otherwise agree on a from-scratch alternative. Work in your own model directory and feature branch. The shared modules are intentionally small; architecture, tokenization, batching, training and tuning remain individual work.
 
 ## Start training development
 
@@ -11,7 +11,7 @@ python -m unittest discover -s tests -p test_data_pipeline.py -v
 python -m unittest discover -s tests -p test_common_framework.py -v
 ```
 
-Both suites must pass. No dataset regeneration is needed. Then use the shared modules in your training script or notebook:
+Both suites must pass. No dataset regeneration is needed. Start from the latest main and create a separate feature branch for your model. Then use the shared modules in your training script or notebook:
 
 ```python
 from src.common.data_loader import load_train_val
@@ -45,16 +45,16 @@ Keep the test set out of training and model selection. After decisions are locke
 
 ## Output conventions
 
-Use the following paths for the chosen model run (replace MODEL with textcnn, bilstm or distilbert). Keep other experiment runs in separate subdirectories if needed.
+Use versioned paths for every experiment (MODEL is the model name and VERSION is v1, v2, etc.). Keep earlier implementation and outputs unchanged. TextCNN V1 retains its original source/config paths; V2 and V3 have independent source/config folders.
 
 | Path | Contents |
 | --- | --- |
-| results/MODEL/metrics.json | model name, split (validation), dataset manifest SHA-256, metrics returned by evaluate_predictions |
-| results/MODEL/test_metrics.json | final held-out metrics after selection |
-| results/MODEL/training_history.csv | epoch, train_loss, val_loss, train_accuracy, val_accuracy (or document unavailable values) |
-| results/MODEL/config.json | actual hyperparameters, seed, device, package versions |
-| results/MODEL/confusion_matrix.png | labelled confusion matrix from real predictions |
-| artifacts/MODEL/ | saved weights and tokenizer/vocabulary/config needed for inference |
-| src/models/MODEL/README.md | architecture, training command, decisions, references and limitations |
+| results/MODEL/VERSION/metrics.json | model name, split (validation), dataset manifest SHA-256, metrics returned by evaluate_predictions |
+| results/MODEL/VERSION/test_metrics.json | final held-out metrics after selection |
+| results/MODEL/VERSION/training_history.csv | epoch, train_loss, val_loss, train_accuracy, val_accuracy (or document unavailable values) |
+| results/MODEL/VERSION/config.json | actual hyperparameters, seed, device, package versions |
+| results/MODEL/VERSION/confusion_matrix.png | labelled confusion matrix from real predictions |
+| artifacts/MODEL/VERSION/ | saved weights and tokenizer/vocabulary/config needed for inference |
+| src/models/MODEL/VERSION/README.md | architecture, training command, decisions, references and limitations |
 
-The metrics object can be saved directly using Python json.dumps; wrap it with model name, split and manifest fingerprint. Do not commit large weights directly; document a permitted retrieval route for the final model. Record actual contributions and any AI assistance truthfully. No invented scores. The web inference adapter will be agreed once real models exist.
+The metrics object can be saved directly using Python json.dumps; wrap it with model name, split and manifest fingerprint. Do not commit large weights directly; document a permitted retrieval route. The small TextCNN best checkpoints for V1–V3 are already tracked in the restricted repository. Record actual contributions and any AI assistance truthfully. No invented scores. The current local web adapter loads TextCNN V3. Other models need their own inference adapter with consistent 0/1 labels and class-1 scores; integrate only after model selection. See [TextCNN implementation](../src/models/textcnn/README.md) and [web guide](../webapp/README.md).
