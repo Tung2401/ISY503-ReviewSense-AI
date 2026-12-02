@@ -43,6 +43,23 @@ Common preparation includes Unicode and whitespace normalization, HTML entity de
 
 See [Data protocol](docs/DATA_PROTOCOL.md) and [Data audit](docs/DATA_AUDIT.md) for methodology, counts and SHA-256 fingerprints.
 
+## Master notebook
+
+[**ReviewSense_AI.ipynb**](ReviewSense_AI.ipynb) contains the end-to-end assessment implementation in one Jupyter notebook, including annotated preprocessing, EDA, shared utilities, TextCNN V1–V3, validation comparison, guarded final test evaluation, interactive inference, Streamlit source and launch controls, ethics and references.
+
+Use the Python 3.11 project kernel. From the repository root, install the approved core environment and the optional notebook/web dependencies once:
+
+```bash
+python -m pip install -r requirements-eda.txt -r webapp/requirements.txt ipywidgets
+python -m jupyterlab
+```
+
+Open the master notebook and select the project kernel. Save it at the repository root. Restart the kernel and run all cells in the default demonstration mode. The recorded results are read from disk and validation inference is recomputed from the existing checkpoints. Original outputs are preserved. Set the training flags only when reproducing experiments; each new run uses a distinct name. The optional data rebuild uses a temporary directory and verifies exact hashes.
+
+For the website, run `start_webapp()` in the final manual-controls cell and open the displayed link. Run `stop_webapp()` before restarting the server or shutting down the notebook kernel. On Workbench, retain the machine-specific allowed-origin configuration described in the [web application guide](webapp/README.md). Do not commit local proxy configuration.
+
+The master notebook includes the completed TextCNN work; the alternative group models and final group selection remain pending. `RUN_FINAL_TEST` is disabled until the final model is selected. Source scripts, dataset and trained artifacts remain available as the reference implementation. The notebook is newly converted; run the full notebook and verify the live website in the target environment before submission. Do not interpret stored validation results as held-out test scores.
+
 ## Getting started
 
 Use 64-bit Python 3.11.x and the pinned shared model dependencies. Clone the repository:
