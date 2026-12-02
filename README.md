@@ -43,22 +43,22 @@ Common preparation includes Unicode and whitespace normalization, HTML entity de
 
 See [Data protocol](docs/DATA_PROTOCOL.md) and [Data audit](docs/DATA_AUDIT.md) for methodology, counts and SHA-256 fingerprints.
 
-## Master notebook
+## Master notebook — fresh end-to-end training
 
-[**ReviewSense_AI.ipynb**](ReviewSense_AI.ipynb) contains the end-to-end assessment implementation in one Jupyter notebook, including annotated preprocessing, EDA, shared utilities, TextCNN V1–V3, validation comparison, guarded final test evaluation, interactive inference, Streamlit source and launch controls, ethics and references.
+[**ReviewSense_AI.ipynb**](ReviewSense_AI.ipynb) contains the current end-to-end notebook implementation. It rebuilds the dataset from the original archive, checks its fingerprints against the frozen group benchmark, trains TextCNN V1–V3 from random initialisation for exactly 50 epochs each, and generates new validation metrics, training curves, confusion matrices, interactive predictions and a Streamlit application. The best validation macro F1 checkpoint is retained; early stopping is disabled for this fixed training budget. The older script-based experiments below are historical references only, not notebook inputs.
 
-Use the Python 3.11 project kernel. From the repository root, install the approved core environment and the optional notebook/web dependencies once:
+Use the approved Python 3.11 project kernel. Install the core environment first, then the optional notebook/web dependencies once:
 
 ```bash
 python -m pip install -r requirements-eda.txt -r webapp/requirements.txt ipywidgets
 python -m jupyterlab
 ```
 
-Open the master notebook and select the project kernel. Save it at the repository root. Restart the kernel and run all cells in the default demonstration mode. The recorded results are read from disk and validation inference is recomputed from the existing checkpoints. Original outputs are preserved. Set the training flags only when reproducing experiments; each new run uses a distinct name. The optional data rebuild uses a temporary directory and verifies exact hashes.
+Save the notebook at the repository root, select the project kernel, stop any old Streamlit process, then restart the kernel and run all cells. The default setting is `TRAIN_EPOCHS = 50`. Each execution has a unique run ID under `.cache/notebook_runs/RUN_ID/`, containing its newly rebuilt data, results, checkpoints and run summary. Do not delete this folder while the notebook or website is in use. No prior metrics or checkpoint are loaded. The notebook verifies all saved code-cell syntax before training, recomputes validation scores from the new checkpoints, and tests the generated Streamlit application using the selected current-run TextCNN.
 
-For the website, run `start_webapp()` in the final manual-controls cell and open the displayed link. Run `stop_webapp()` before restarting the server or shutting down the notebook kernel. On Workbench, retain the machine-specific allowed-origin configuration described in the [web application guide](webapp/README.md). Do not commit local proxy configuration.
+After execution, save the notebook with its real cell outputs. Keep the current run's results, trained checkpoint, vocabulary, configuration and run_summary.json as evidence; share only authorized artifacts, not rebuilt review CSVs, private proxy configuration or credentials. Generated run folders are ignored by Git to avoid accidentally committing data or large checkpoints.
 
-The master notebook includes the completed TextCNN work; the alternative group models and final group selection remain pending. `RUN_FINAL_TEST` is disabled until the final model is selected. Source scripts, dataset and trained artifacts remain available as the reference implementation. The notebook is newly converted; run the full notebook and verify the live website in the target environment before submission. Do not interpret stored validation results as held-out test scores.
+Start the website with `start_webapp()` in the manual-controls cell and open the displayed link. It uses the best current-run TextCNN candidate, selected on validation macro F1 with accuracy as a tie-breaker. Stop it with `stop_webapp()`. For Workbench, use the configured authenticated origin described in the [web application guide](webapp/README.md). Browser connectivity must be verified separately. The alternative group models and final group model selection remain pending; `RUN_FINAL_TEST = False` preserves the held-out set until the group has locked its decision. The notebook must be executed in the target environment to establish the new results.
 
 ## Getting started
 
