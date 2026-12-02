@@ -45,7 +45,7 @@ See [Data protocol](docs/DATA_PROTOCOL.md) and [Data audit](docs/DATA_AUDIT.md) 
 
 ## Master notebook — fresh end-to-end training
 
-[**ReviewSense_AI.ipynb**](ReviewSense_AI.ipynb) contains the current end-to-end notebook implementation. It rebuilds the dataset from the original archive, checks its fingerprints against the frozen group benchmark, trains TextCNN V1–V3 from random initialisation for exactly 50 epochs each, and generates new validation metrics, training curves, confusion matrices, interactive predictions and a Streamlit application. The best validation macro F1 checkpoint is retained; early stopping is disabled for this fixed training budget. The older script-based experiments below are historical references only, not notebook inputs.
+[**ReviewSense_AI.ipynb**](ReviewSense_AI.ipynb) contains the current end-to-end notebook implementation. It rebuilds the dataset from the original archive, checks its fingerprints against the frozen group benchmark, trains TextCNN V1–V3 from random initialisation for up to 50 epochs each, and generates new validation metrics, training curves, confusion matrices, interactive predictions and a Streamlit application. The best validation macro F1 checkpoint is retained. Early stopping ends training after five consecutive epochs without an improvement in validation macro F1, so the actual number of completed epochs may differ across models. The older script-based experiments below are historical references only, not notebook inputs.
 
 Use the approved Python 3.11 project kernel. Install the core environment first, then the optional notebook/web dependencies once:
 
@@ -54,7 +54,7 @@ python -m pip install -r requirements-eda.txt -r webapp/requirements.txt ipywidg
 python -m jupyterlab
 ```
 
-Save the notebook at the repository root, select the project kernel, stop any old Streamlit process, then restart the kernel and run all cells. The default setting is `TRAIN_EPOCHS = 50`. Each execution has a unique run ID under `.cache/notebook_runs/RUN_ID/`, containing its newly rebuilt data, results, checkpoints and run summary. Do not delete this folder while the notebook or website is in use. No prior metrics or checkpoint are loaded. The notebook verifies all saved code-cell syntax before training, recomputes validation scores from the new checkpoints, and tests the generated Streamlit application using the selected current-run TextCNN.
+Save the notebook at the repository root, select the project kernel, stop any old Streamlit process, then restart the kernel and run all cells. The defaults are `TRAIN_EPOCHS = 50` (maximum) and `EARLY_STOPPING_PATIENCE = 5`. Each execution has a unique run ID under `.cache/notebook_runs/RUN_ID/`, containing its newly rebuilt data, results, checkpoints and run summary. Do not delete this folder while the notebook or website is in use. No prior metrics or checkpoint are loaded. The notebook verifies all saved code-cell syntax before training, recomputes validation scores from the new checkpoints, and tests the generated Streamlit application using the selected current-run TextCNN.
 
 After execution, save the notebook with its real cell outputs. Keep the current run's results, trained checkpoint, vocabulary, configuration and run_summary.json as evidence; share only authorized artifacts, not rebuilt review CSVs, private proxy configuration or credentials. Generated run folders are ignored by Git to avoid accidentally committing data or large checkpoints.
 
